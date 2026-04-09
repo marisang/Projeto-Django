@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Bem-vindo</h2>
+
+<p><strong>Usuário:</strong> {{ request.user.username }}</p>
+<p><strong>Email:</strong> {{ request.user.email }}</p>
+<p><strong>ID:</strong> {{ request.user.id }}</p>
+
+<hr>
+
+<h3>Adicionar Produto</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="nome" placeholder="Nome do produto">
+    <input type="number" name="quantidade" placeholder="Quantidade">
+
+    <button type="submit">Adicionar</button>
+</form>
+
+<hr>
+
+<h3>Lista de Produtos</h3>
+
+<ul>
+    {% for p in produtos %}
+        <li>
+            {{ p.nome }} - {{ p.quantidade }}
+            <a href="{% url 'remover' p.id %}">Remover</a>
+        </li>
+    {% empty %}
+        <li>Nenhum produto cadastrado</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
